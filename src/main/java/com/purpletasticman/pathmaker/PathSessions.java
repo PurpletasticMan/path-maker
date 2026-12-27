@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.*;
 
-/** Each player's points and undo history. Kept until they leave. */
+// points and undo history per player, gone when they leave
 public final class PathSessions {
     private static final int MAX_POINTS = 64;
     private static final int MAX_GAP = 128;
@@ -47,7 +47,7 @@ public final class PathSessions {
     }
 
     private static void tell(ServerPlayer player, String text) {
-        player.sendOverlayMessage(Component.literal("§d[Path Maker] §f" + text));
+        player.sendOverlayMessage(Component.literal("" + text));
     }
 
     public static void addPoint(ServerPlayer player, BlockPos pos) {
@@ -101,7 +101,7 @@ public final class PathSessions {
         tell(player, "Undone.");
     }
 
-    /** Sparkles on each point while the wand is held. */
+    // show where the points are while holding the wand
     public static void tick(MinecraftServer server) {
         if (server.getTickCount() % 10 != 0) return;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {

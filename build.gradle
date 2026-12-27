@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT'
 }
 
-version = '1.1.0'
+version = '1.2.0'
 group = 'com.purpletasticman'
 base { archivesName = 'pathmaker-fabric-26.3' }
 
@@ -16,4 +16,8 @@ java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
 tasks.withType(JavaCompile).configureEach {
     options.release = 25
     options.encoding = 'UTF-8'
+}
+
+jar {
+    from('LICENSE')
 }

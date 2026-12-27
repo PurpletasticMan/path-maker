@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
 public final class PathBuilder {
-    /** Update clients, but leave neighbouring blocks alone. */
+    // send to players but don't poke the neighbours
     static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     private static final TagKey<Block> LOGS = tag("logs"), LEAVES = tag("leaves"), FLOWERS = tag("flowers");
@@ -103,7 +103,7 @@ public final class PathBuilder {
     private static final java.util.function.Supplier<Block> LANTERN =
             () -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("lantern"));
 
-    /** Smooth Catmull-Rom curve through the clicked points. */
+    // catmull-rom, so corners come out round
     private static List<double[]> curve(List<BlockPos> p) {
         List<double[]> out = new ArrayList<>();
         for (int i = 0; i < p.size() - 1; i++) {
@@ -124,7 +124,7 @@ public final class PathBuilder {
         return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
     }
 
-    /** The top solid block (or water surface) near y. Over a drop, returns y so the path bridges it. */
+    // top block near y. if there is nothing there we just bridge at y
     private static BlockPos ground(ServerLevel level, int x, int y, int z) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, y, z);
         if (!level.hasChunkAt(pos)) return null;
@@ -141,7 +141,7 @@ public final class PathBuilder {
         return level.isInsideBuildHeight(y) ? flat : null;
     }
 
-    /** Always removes grass and flowers; "clear" also removes logs and leaves. */
+    // grass and flowers always go, logs and leaves only if asked
     private static void clearAbove(ServerLevel level, BlockPos ground, boolean clear, Map<BlockPos, BlockState> before) {
         for (int i = 1; i <= 3; i++) {
             BlockPos pos = ground.above(i);

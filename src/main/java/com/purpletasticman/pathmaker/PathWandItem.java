@@ -14,7 +14,7 @@ public class PathWandItem extends Item {
         super(properties);
     }
 
-    /** Click a block: add a point. Sneak-click: remove the last one. */
+    // clicking a block adds a point, sneaking removes one
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (context.getPlayer() instanceof ServerPlayer player) {
@@ -27,7 +27,7 @@ public class PathWandItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
-    /** Click the air: open the menu. */
+    // clicking air opens the menu
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer serverPlayer) {

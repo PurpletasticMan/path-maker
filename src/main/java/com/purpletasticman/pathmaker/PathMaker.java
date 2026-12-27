@@ -14,7 +14,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
-/** Path Maker by PurpletasticMan. */
+// Path Maker - by PurpletasticMan
 public class PathMaker implements ModInitializer {
     public static final String ID = "pathmaker";
 

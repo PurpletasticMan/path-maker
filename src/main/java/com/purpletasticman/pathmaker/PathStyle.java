@@ -5,7 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 
-/** Add a new line here to add a new style. The menu picks it up by itself. */
+// to add a style: one more line here (the menu only has room for 9 though)
 public enum PathStyle {
     DIRT("Dirt", i("dirt_path"), list(b("dirt_path"), b("dirt_path"), b("dirt_path"), b("coarse_dirt")), list(b("coarse_dirt"), b("rooted_dirt")), null, b("oak_fence")),
     ROYAL("Royal", i("gold_block"), list(b("polished_blackstone_bricks")), list(b("gold_block")), b("red_wool"), b("polished_blackstone_wall")),
