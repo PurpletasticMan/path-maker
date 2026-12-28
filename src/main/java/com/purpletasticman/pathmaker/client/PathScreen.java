@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 // Plain vanilla buttons, so it feels like part of the game
 public class PathScreen extends Screen {
-    private static final int W = 270, H = 218;
+    private static final int W = 270, H = 242;
 
     // static so your settings stick until you close the game
     private static int style = 0;
@@ -20,6 +20,7 @@ public class PathScreen extends Screen {
     private static boolean edges = true;
     private static boolean lamps = false;
     private static boolean cutTrees = false;
+    private static boolean bridges = true;
 
     private final int points;
     private int left, top;
@@ -54,14 +55,16 @@ public class PathScreen extends Screen {
         button("Lamps: " + onOff(lamps), left + 94, top + 120, 82, () -> lamps = !lamps);
         button("Trees: " + (cutTrees ? "Cut" : "Keep"), left + 180, top + 120, 82, () -> cutTrees = !cutTrees);
 
+        button("Bridges: " + onOff(bridges), left + 8, top + 144, 254, () -> bridges = !bridges);
+
         addRenderableWidget(Button.builder(Component.literal("Build path"), b -> send(Net.BUILD))
-                .bounds(left + 8, top + 148, 254, 20).build()).active = points >= 2;
+                .bounds(left + 8, top + 172, 254, 20).build()).active = points >= 2;
         addRenderableWidget(Button.builder(Component.literal("Undo last path"), b -> send(Net.UNDO))
-                .bounds(left + 8, top + 172, 125, 20).build());
+                .bounds(left + 8, top + 196, 125, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Clear points"), b -> send(Net.CLEAR))
-                .bounds(left + 137, top + 172, 125, 20).build());
+                .bounds(left + 137, top + 196, 125, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose())
-                .bounds(left + 85, top + 195, 100, 20).build());
+                .bounds(left + 85, top + 219, 100, 20).build());
     }
 
     // a button that changes a setting and then redraws the menu
@@ -95,7 +98,7 @@ public class PathScreen extends Screen {
     }
 
     private void send(int action) {
-        ClientPlayNetworking.send(new Net.Action(action, style, pathWidth, edges, lamps, lampGap, cutTrees));
+        ClientPlayNetworking.send(new Net.Action(action, style, pathWidth, edges, lamps, lampGap, cutTrees, bridges));
         onClose();
     }
 }

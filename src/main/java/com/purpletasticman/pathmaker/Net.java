@@ -18,7 +18,7 @@ public final class Net {
         public Type<OpenMenu> type() { return TYPE; }
     }
 
-    public record Action(int action, int style, int width, boolean edges, boolean lamps, int spacing, boolean clear) implements CustomPacketPayload {
+    public record Action(int action, int style, int width, boolean edges, boolean lamps, int spacing, boolean clear, boolean bridges) implements CustomPacketPayload {
         public static final Type<Action> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PathMaker.ID, "action"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Action> CODEC = StreamCodec.of(
                 (buf, p) -> {
@@ -29,9 +29,10 @@ public final class Net {
                     buf.writeBoolean(p.lamps);
                     buf.writeVarInt(p.spacing);
                     buf.writeBoolean(p.clear);
+                    buf.writeBoolean(p.bridges);
                 },
                 buf -> new Action(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
-                        buf.readBoolean(), buf.readBoolean(), buf.readVarInt(), buf.readBoolean()));
+                        buf.readBoolean(), buf.readBoolean(), buf.readVarInt(), buf.readBoolean(), buf.readBoolean()));
 
         @Override
         public Type<Action> type() { return TYPE; }

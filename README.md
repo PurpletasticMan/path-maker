@@ -11,6 +11,8 @@ Grab the Path Wand from the Tools tab (or craft it with an amethyst shard and tw
 - Sneak + right-click a block to take the last one back
 - Right-click the air for the menu
 
+Paths that cross water or a big drop turn into a bridge with railings and pillars. You can switch that off in the menu.
+
 ## Building
 GitHub Actions builds it on every push. The jar is in the `PathMaker-jar` artifact.
 
